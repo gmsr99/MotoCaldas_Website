@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="MotoCaldas — Oficina de motos em Caldas da Rainha. Reparação, manutenção e comércio de motociclos." />
+  <title>MotoCaldas | Oficina de Motociclos</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,300;0,400;0,700;0,800;0,900;1,800;1,900&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    /* ─── TOKENS ─────────────────────────────────────────────── */
+    :root {
+      --red:    #dd291b;
+      --red-dk: #b01f15;
+      --black:  #151515;
+      --ink:    #1a1a1a;
+      --panel:  #1e1e1e;
+      --line:   #2c2c2c;
+      --white:  #ffffff;
+      --off:    #f0efed;
+      --muted:  #888888;
+      --head:   'Barlow Condensed', sans-serif;
+      --body:   'Barlow', sans-serif;
+      --ease:   cubic-bezier(.25,.46,.45,.94);
+      /* spacing scale */
+      --s:  48px;   /* section padding mobile */
+      --sm: 72px;   /* section padding tablet */
+      --sl: 100px;  /* section padding desktop */
+    }
+
+    /* ─── RESET ──────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; scroll-behavior: smooth; }
+    body { font-family: var(--body); background: var(--black); color: var(--white); overflow-x: hidden; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    img { display: block; max-width: 100%; }
+    button { cursor: pointer; border: none; background: none; font: inherit; }
+
+    /* ══════════════════════════════════════════════════════════
+       MOBILE FIRST — base = ~360px+, escalamos para cima
+       Breakpoints:
+         sm  ≥ 480px   (telefone grande)
+         md  ≥ 680px   (tablet pequeno)
+         lg  ≥ 960px   (tablet/laptop)
+         xl  ≥ 1200px  (desktop)
+    ══════════════════════════════════════════════════════════ */
+
+    /* ─── LAYOUT ─────────────────────────────────────────────── */
+    .wrap { width: min(1160px, 100% - 32px); margin-inline: auto; }
+
+    /* ─── TOPBAR ─────────────────────────────────────────────── */
+    .topbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1001;
+      background: var(--red);
+      padding: 8px 16px;
+      font-family: var(--head);
+      font-size: .78rem; font-weight: 600;
+      letter-spacing: .07em; text-transform: uppercase;
+      transition: transform .35s var(--ease), opacity .35s var(--ease);
+    }
+    .topbar.hidden { transform: translateY(-100%); opacity: 0; pointer-events: none; }
+    .topbar__inner {
+      display: flex; align-items: center; justify-content: center;
+      max-width: 1160px; margin-inline: auto; gap: 10px;
+    }
+    .topbar__item { display: flex; align-items: center; gap: 6px; opacity: .92; }
+    .topbar__item i { font-size: .8rem; }
+    /* mobile: só o telefone */
+    .topbar__item:not(:first-child) { display: none; }
+    @media (min-width: 680px) {
+      .topbar__item:nth-child(2) { display: flex; }
+      .topbar__inner { justify-content: space-between; }
+    }
+    @media (min-width: 960px) {
+      .topbar__item { display: flex !important; }
+      .topbar { padding: 9px 24px; font-size: .82rem; }
+    }
+
+    /* ─── HEADER ─────────────────────────────────────────────── */
+    .header {
+      position: fixed; top: 34px; inset-inline: 0; z-index: 999;
+      padding: 0 16px;
+      transition: background .35s var(--ease), border-color .35s var(--ease), top .35s var(--ease);
+      border-bottom: 1px solid transparent;
+    }
+    .header.scrolled {
+      top: 0;
+      background: rgba(21,21,21,.97);
+      border-color: var(--line);
+      backdrop-filter: blur(12px);
+    }
+    .header__inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 60px; max-width: 1160px; margin-inline: auto;
+    }
+    @media (min-width: 960px) {
+      .header { padding: 0 24px; top: 38px; }
+      .header__inner { height: 72px; }
+    }
+
+    .logo { display: flex; align-items: center; }
+    .logo img {
+      height: 36px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+    @media (min-width: 960px) { .logo img { height: 42px; } }
+
+    /* nav — oculta em mobile, visível em desktop */
+    .nav { display: none; align-items: center; gap: 4px; }
+    .nav a {
+      padding: 7px 14px;
+      font-family: var(--head); font-size: .88rem; font-weight: 700;
+      letter-spacing: .08em; text-transform: uppercase;
+      color: rgba(255,255,255,.65); border-radius: 3px; transition: color .2s;
+    }
+    .nav a:hover { color: var(--white); }
+    .nav .nav-cta {
+      margin-left: 6px; background: var(--red);
+      color: var(--white) !important; padding: 9px 18px;
+      transition: background .2s, transform .2s;
+    }
+    .nav .nav-cta:hover { background: var(--red-dk); transform: translateY(-1px); }
+    @media (min-width: 960px) { .nav { display: flex; } }
+
+    /* hamburger — visível em mobile */
+    .hbg { display: flex; flex-direction: column; gap: 5px; width: 26px; min-height: 44px; align-items: center; justify-content: center; }
+    .hbg span { height: 2px; background: var(--white); border-radius: 2px; transition: .3s; width: 100%; }
+    .hbg.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hbg.open span:nth-child(2) { opacity: 0; }
+    .hbg.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    @media (min-width: 960px) { .hbg { display: none; } }
+
+    .mnav {
+      display: none; position: fixed; inset: 0; background: var(--black); z-index: 1100;
+      flex-direction: column; align-items: center; justify-content: center; gap: 28px;
+    }
+    .mnav.open { display: flex; }
+    .mnav a {
+      font-family: var(--head); font-size: clamp(2rem, 8vw, 2.8rem); font-weight: 900;
+      text-transform: uppercase; letter-spacing: .04em; color: var(--white); transition: color .2s;
+      min-height: 44px; display: flex; align-items: center;
+    }
+    .mnav a:active { color: var(--red); }
+    @media (hover: hover) { .mnav a:hover { color: var(--red); } }
+
+    /* ─── HERO ───────────────────────────────────────────────── */
+    .hero {
+      position: relative; min-height: 100svh;
+      display: grid; align-items: end;
+      padding-top: 94px; /* topbar(34) + header(60) */
+      overflow: hidden; background: var(--black);
+    }
+    @media (min-width: 960px) { .hero { padding-top: 110px; } }
+
+    .hero__photo {
+      position: absolute; inset: 0;
+      background: url('public/banner.jpg') center 40% / cover no-repeat;
+      transform-origin: center;
+    }
+    .hero__photo::after {
+      content: ''; position: absolute; inset: 0;
+      background:
+        linear-gradient(to right, rgba(21,21,21,.95) 0%, rgba(21,21,21,.75) 50%, rgba(21,21,21,.3) 100%),
+        linear-gradient(to top,   rgba(21,21,21,.9)  0%, transparent 40%);
+    }
+    .hero__line {
+      position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      clip-path: polygon(54% 0, 56% 0, 36% 100%, 34% 100%);
+      background: var(--red); opacity: .4;
+    }
+    /* em mobile a linha diagonal pode sair do viewport — ajustamos */
+    @media (max-width: 679px) {
+      .hero__line { clip-path: polygon(80% 0, 83% 0, 58% 100%, 55% 100%); opacity: .3; }
+    }
+
+    .hero__content { position: relative; z-index: 2; padding: 0 0 48px; }
+    @media (min-width: 680px) { .hero__content { padding: 0 0 64px; } }
+    @media (min-width: 960px) { .hero__content { padding: 0 0 80px; } }
+
+    .hero__kicker {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: var(--head); font-size: .75rem; font-weight: 700;
+      letter-spacing: .2em; text-transform: uppercase;
+      color: var(--red); margin-bottom: 14px;
+    }
+    .hero__kicker::before { content: ''; width: 20px; height: 2px; background: var(--red); }
+
+    .hero__h1 {
+      font-family: var(--head);
+      font-size: clamp(3.2rem, 12vw, 9.5rem);
+      font-weight: 900; line-height: .92;
+      text-transform: uppercase; letter-spacing: -.01em; color: var(--white);
+    }
+    .hero__h1 .slash { display: block; color: var(--red); font-style: italic; }
+
+    .hero__sub {
+      margin-top: 20px; font-size: .95rem; font-weight: 300;
+      color: rgba(255,255,255,.55); max-width: 400px; line-height: 1.7;
+    }
+    @media (min-width: 680px) { .hero__sub { font-size: 1.05rem; margin-top: 28px; } }
+
+    .hero__ctas {
+      display: flex; flex-direction: column; gap: 12px; flex-wrap: wrap;
+      margin-top: 28px;
+    }
+    @media (min-width: 480px) { .hero__ctas { flex-direction: row; gap: 14px; margin-top: 32px; } }
+
+    .btn-red {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 15px 24px; min-height: 48px;
+      background: var(--red); color: var(--white);
+      font-family: var(--head); font-size: .95rem; font-weight: 800;
+      letter-spacing: .1em; text-transform: uppercase; border-radius: 2px;
+      transition: background .2s, box-shadow .2s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    @media (hover: hover) {
+      .btn-red:hover { background: var(--red-dk); box-shadow: 0 10px 32px rgba(221,41,27,.35); transform: translateY(-2px); }
+    }
+    .btn-ghost {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 14px 24px; min-height: 48px;
+      border: 1px solid rgba(255,255,255,.25); color: rgba(255,255,255,.75);
+      font-family: var(--head); font-size: .9rem; font-weight: 700;
+      letter-spacing: .08em; text-transform: uppercase; border-radius: 2px;
+      transition: border-color .2s, color .2s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    @media (hover: hover) { .btn-ghost:hover { border-color: var(--red); color: var(--red); } }
+
+    /* hero bottom strip */
+    .hero__strip { position: relative; z-index: 2; background: var(--panel); border-top: 1px solid var(--line); }
+    .hero__strip-inner {
+      display: flex; flex-wrap: wrap;
+      max-width: 1160px; margin-inline: auto; padding: 0 16px;
+    }
+    @media (min-width: 960px) { .hero__strip-inner { padding: 0 24px; flex-wrap: nowrap; } }
+
+    .hero__stat {
+      flex: 0 0 50%;
+      padding: 20px 16px;
+      border-right: 1px solid var(--line);
+      display: flex; align-items: center; gap: 14px;
+    }
+    .hero__stat:nth-child(2n) { border-right: none; }
+    .hero__stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+    @media (min-width: 960px) {
+      .hero__stat { flex: 1; padding: 28px 32px; border-right: 1px solid var(--line); border-top: none !important; }
+      .hero__stat:first-child { padding-left: 0; }
+      .hero__stat:last-child { border-right: none; }
+      .hero__stat:nth-child(2n) { border-right: 1px solid var(--line); }
+      .hero__stat:last-child { border-right: none; }
+    }
+    .hero__stat-num {
+      font-family: var(--head); font-size: 2.2rem; font-weight: 900;
+      color: var(--red); line-height: 1;
+    }
+    @media (min-width: 960px) { .hero__stat-num { font-size: 2.8rem; } }
+    .hero__stat-label {
+      font-size: .75rem; font-weight: 400; color: var(--muted);
+      text-transform: uppercase; letter-spacing: .08em; line-height: 1.5;
+    }
+
+    /* ─── SECTION LABEL ──────────────────────────────────────── */
+    .s-label {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: var(--head); font-size: .75rem; font-weight: 800;
+      letter-spacing: .22em; text-transform: uppercase;
+      color: var(--red); margin-bottom: 12px;
+    }
+    .s-label::before { content: ''; width: 20px; height: 2px; background: var(--red); }
+    .s-title {
+      font-family: var(--head); font-size: clamp(2.4rem, 6vw, 4.2rem);
+      font-weight: 900; line-height: .95; text-transform: uppercase; color: var(--white);
+    }
+    .s-title em { color: var(--red); font-style: normal; }
+
+    /* ─── SERVICES ───────────────────────────────────────────── */
+    .services { padding: var(--s) 0; background: var(--black); }
+    @media (min-width: 680px) { .services { padding: var(--sm) 0; } }
+    @media (min-width: 960px) { .services { padding: var(--sl) 0; } }
+
+    .services__head {
+      display: flex; flex-direction: column; gap: 16px;
+      margin-bottom: 36px; flex-wrap: wrap;
+    }
+    @media (min-width: 680px) {
+      .services__head { flex-direction: row; align-items: flex-end; justify-content: space-between; margin-bottom: 52px; }
+    }
+    .services__sub { font-size: .92rem; color: var(--muted); max-width: 340px; line-height: 1.7; font-weight: 300; }
+
+    .svc-list { display: flex; flex-direction: column; }
+    .svc-item {
+      display: grid; grid-template-columns: 48px 1fr;
+      align-items: center; gap: 20px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line); cursor: default;
+    }
+    .svc-item:first-child { border-top: 1px solid var(--line); }
+    @media (min-width: 960px) {
+      .svc-item { grid-template-columns: 72px 1fr auto; gap: 32px; padding: 28px 0; }
+      .svc-item:hover .svc-num { color: var(--red); }
+      .svc-item:hover .svc-arrow { opacity: 1; transform: translateX(0); color: var(--red); }
+    }
+    .svc-num {
+      font-family: var(--head); font-size: 2.2rem; font-weight: 900;
+      color: rgba(255,255,255,.12); line-height: 1;
+      transition: color .3s; text-align: right;
+    }
+    @media (min-width: 960px) { .svc-num { font-size: 3rem; } }
+    .svc-title {
+      font-family: var(--head); font-size: 1.3rem; font-weight: 800;
+      text-transform: uppercase; letter-spacing: .04em;
+      color: var(--white); line-height: 1; margin-bottom: 5px;
+    }
+    @media (min-width: 680px) { .svc-title { font-size: 1.55rem; } }
+    .svc-desc { font-size: .88rem; color: var(--muted); font-weight: 300; line-height: 1.6; }
+    .svc-arrow {
+      display: none; font-size: 1.3rem; color: var(--muted);
+      opacity: 0; transform: translateX(-8px);
+      transition: opacity .3s, transform .3s, color .3s;
+    }
+    @media (min-width: 960px) { .svc-arrow { display: block; } }
+
+    /* ─── ABOUT ──────────────────────────────────────────────── */
+    .about {
+      background: var(--panel);
+      padding: var(--s) 0;
+    }
+    @media (min-width: 680px) { .about { padding: var(--sm) 0; } }
+    @media (min-width: 960px) {
+      .about {
+        clip-path: polygon(0 48px, 100% 0, 100% calc(100% - 48px), 0 100%);
+        padding: 130px 0;
+      }
+    }
+    .about__inner {
+      display: grid; grid-template-columns: 1fr;
+      gap: 36px; align-items: center;
+    }
+    @media (min-width: 960px) { .about__inner { grid-template-columns: 1fr 1fr; gap: 80px; } }
+
+    .about__big {
+      font-family: var(--head);
+      font-size: clamp(3.5rem, 10vw, 8rem);
+      font-weight: 900; line-height: .88;
+      text-transform: uppercase; letter-spacing: -.01em; color: var(--white);
+    }
+    .about__big .red { color: var(--red); }
+    .about__big .muted { color: rgba(255,255,255,.38); }
+
+    .about__copy {
+      font-size: .95rem; font-weight: 300;
+      color: rgba(255,255,255,.6); line-height: 1.8;
+      margin-top: 20px; margin-bottom: 28px;
+    }
+    @media (min-width: 680px) { .about__copy { font-size: 1rem; margin-top: 28px; margin-bottom: 36px; } }
+
+    .about__facts {
+      display: grid; grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--line); border-radius: 2px;
+    }
+    .about__fact {
+      padding: 20px 20px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    @media (min-width: 680px) { .about__fact { padding: 24px 28px; } }
+    .about__fact:nth-child(even) { border-right: none; }
+    .about__fact:nth-last-child(-n+2) { border-bottom: none; }
+    .about__fact-num {
+      font-family: var(--head); font-size: 2rem; font-weight: 900;
+      color: var(--red); line-height: 1;
+    }
+    @media (min-width: 680px) { .about__fact-num { font-size: 2.4rem; } }
+    .about__fact-label {
+      font-size: .75rem; color: var(--muted);
+      text-transform: uppercase; letter-spacing: .1em;
+      margin-top: 4px; font-weight: 400;
+    }
+
+    /* ─── CONTACT ────────────────────────────────────────────── */
+    .contact { padding: var(--s) 0; background: var(--black); }
+    @media (min-width: 680px) { .contact { padding: var(--sm) 0; } }
+    @media (min-width: 960px) { .contact { padding: var(--sl) 0; } }
+
+    .contact__grid {
+      display: grid; grid-template-columns: 1fr;
+      gap: 40px; align-items: start; margin-top: 40px;
+    }
+    @media (min-width: 960px) {
+      .contact__grid { grid-template-columns: 1fr 1.3fr; gap: 72px; margin-top: 56px; }
+    }
+
+    .info-block { display: flex; flex-direction: column; gap: 20px; margin-bottom: 32px; }
+    @media (min-width: 680px) { .info-block { gap: 24px; margin-bottom: 40px; } }
+    .info-row { display: flex; gap: 14px; align-items: flex-start; }
+    .info-icon {
+      width: 44px; height: 44px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(221,41,27,.1); border: 1px solid rgba(221,41,27,.25);
+      border-radius: 2px; color: var(--red); font-size: .95rem;
+      transition: background .2s;
+    }
+    @media (hover: hover) { .info-row:hover .info-icon { background: var(--red); color: var(--white); } }
+    .info-key {
+      font-family: var(--head); font-size: .7rem; font-weight: 800;
+      letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-bottom: 3px;
+    }
+    .info-val { font-size: .95rem; font-weight: 400; color: rgba(255,255,255,.85); line-height: 1.5; }
+    .info-val a:active { color: var(--red); }
+    @media (hover: hover) { .info-val a:hover { color: var(--red); } }
+
+    .hours { border: 1px solid var(--line); border-radius: 2px; overflow: hidden; }
+    .hours__head {
+      background: var(--red); padding: 11px 18px;
+      font-family: var(--head); font-size: .78rem; font-weight: 800;
+      letter-spacing: .15em; text-transform: uppercase; color: var(--white);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .hours__row {
+      display: flex; justify-content: space-between; padding: 12px 18px;
+      font-size: .88rem; border-bottom: 1px solid var(--line); color: var(--muted);
+    }
+    .hours__row:last-child { border-bottom: none; }
+    .hours__time { color: var(--white); font-weight: 500; }
+    .hours__time.closed { color: #e53935; }
+
+    .form-wrap {
+      background: var(--panel); border: 1px solid var(--line);
+      border-radius: 2px; padding: 28px 20px;
+    }
+    @media (min-width: 480px) { .form-wrap { padding: 36px 28px; } }
+    @media (min-width: 960px) { .form-wrap { padding: 44px 40px; } }
+    .form-title {
+      font-family: var(--head); font-size: 1.6rem; font-weight: 900;
+      text-transform: uppercase; color: var(--white); margin-bottom: 24px; letter-spacing: .02em;
+    }
+    @media (min-width: 680px) { .form-title { font-size: 1.8rem; } }
+    .f-row { display: grid; grid-template-columns: 1fr; gap: 0; }
+    @media (min-width: 480px) { .f-row { grid-template-columns: 1fr 1fr; gap: 14px; } }
+    .f-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .f-label {
+      font-family: var(--head); font-size: .7rem; font-weight: 800;
+      letter-spacing: .18em; text-transform: uppercase; color: var(--muted);
+    }
+    .f-input, .f-select, .f-textarea {
+      background: rgba(255,255,255,.04); border: 1px solid var(--line);
+      border-radius: 2px; padding: 13px 14px; min-height: 48px;
+      color: var(--white); font-size: 1rem;
+      font-family: var(--body); font-weight: 300;
+      transition: border-color .2s; width: 100%;
+      -webkit-appearance: none;
+    }
+    .f-input::placeholder, .f-textarea::placeholder { color: rgba(255,255,255,.2); }
+    .f-input:focus, .f-select:focus, .f-textarea:focus {
+      outline: none; border-color: var(--red); background: rgba(221,41,27,.04);
+    }
+    .f-select option { background: #1e1e1e; }
+    .f-textarea { resize: vertical; min-height: 110px; }
+    .f-submit {
+      width: 100%; margin-top: 6px; padding: 16px; min-height: 52px;
+      background: var(--red); color: var(--white);
+      font-family: var(--head); font-size: 1rem; font-weight: 800;
+      letter-spacing: .12em; text-transform: uppercase; border-radius: 2px;
+      transition: background .2s, box-shadow .2s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    @media (hover: hover) {
+      .f-submit:hover { background: var(--red-dk); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(221,41,27,.35); }
+    }
+
+    /* ─── FACEBOOK FEED ──────────────────────────────────────── */
+    .fb-section {
+      padding: var(--s) 0; background: var(--ink);
+      border-top: 1px solid var(--line);
+    }
+    @media (min-width: 680px) { .fb-section { padding: var(--sm) 0; } }
+    @media (min-width: 960px) { .fb-section { padding: var(--sl) 0; } }
+
+    .fb-head {
+      display: flex; flex-direction: column; gap: 20px;
+      margin-bottom: 36px; flex-wrap: wrap;
+    }
+    @media (min-width: 680px) {
+      .fb-head { flex-direction: row; align-items: flex-start; justify-content: space-between; margin-bottom: 52px; }
+    }
+    .fb-embed-wrap { display: grid; grid-template-columns: 1fr; gap: 32px; align-items: start; }
+    @media (min-width: 960px) { .fb-embed-wrap { grid-template-columns: 1fr 1fr; gap: 40px; } }
+    .fb-embed-wrap .fb-page { border-radius: 4px; overflow: hidden; box-shadow: 0 8px 40px rgba(0,0,0,.5); }
+    .fb-cta-overlay {
+      display: none; flex-direction: column; align-items: flex-start;
+      gap: 24px; padding: 40px;
+      background: var(--panel); border: 1px solid var(--line);
+      border-radius: 4px; position: sticky; top: 120px;
+    }
+    .fb-cta-overlay > i { font-size: 2.8rem; color: #1877f2; }
+    .fb-cta-overlay > span { font-size: 1rem; color: var(--muted); line-height: 1.75; font-weight: 300; }
+    @media (min-width: 960px) { .fb-cta-overlay { display: flex; } }
+
+    /* ─── MAP ────────────────────────────────────────────────── */
+    .map { height: 280px; overflow: hidden; border-top: 3px solid var(--red); }
+    @media (min-width: 680px) { .map { height: 340px; } }
+    @media (min-width: 960px) { .map { height: 380px; } }
+    .map iframe {
+      width: 100%; height: 100%; border: none;
+      filter: invert(92%) hue-rotate(180deg) brightness(.85) contrast(.9) saturate(.8);
+    }
+
+    /* ─── FOOTER ─────────────────────────────────────────────── */
+    .footer { background: var(--ink); border-top: 1px solid var(--line); padding: 48px 0 0; }
+    @media (min-width: 960px) { .footer { padding: 60px 0 0; } }
+    .footer__grid {
+      display: grid; grid-template-columns: 1fr;
+      gap: 36px; padding-bottom: 40px; border-bottom: 1px solid var(--line);
+    }
+    @media (min-width: 680px)  { .footer__grid { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 960px)  { .footer__grid { grid-template-columns: 1.6fr 1fr 1fr; gap: 48px; padding-bottom: 48px; } }
+
+    .footer__logo { margin-bottom: 12px; }
+    .footer__logo img { height: 38px; width: auto; object-fit: contain; }
+    .footer__desc { font-size: .88rem; color: var(--muted); line-height: 1.75; font-weight: 300; margin-bottom: 20px; }
+    .socials { display: flex; gap: 8px; }
+    .social-btn {
+      width: 44px; height: 44px;
+      display: flex; align-items: center; justify-content: center;
+      border: 1px solid var(--line); border-radius: 2px; color: var(--muted);
+      font-size: .9rem; transition: background .2s, border-color .2s, color .2s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .social-btn:active { background: var(--red); border-color: var(--red); color: var(--white); }
+    @media (hover: hover) {
+      .social-btn:hover { background: var(--red); border-color: var(--red); color: var(--white); }
+    }
+    .f-col-title {
+      font-family: var(--head); font-size: .8rem; font-weight: 800;
+      letter-spacing: .2em; text-transform: uppercase; color: var(--white); margin-bottom: 16px;
+    }
+    .f-links { display: flex; flex-direction: column; gap: 10px; }
+    .f-link {
+      font-size: .88rem; color: var(--muted); font-weight: 300;
+      transition: color .2s; display: flex; align-items: center; gap: 6px;
+      min-height: 36px;
+    }
+    .f-link::before { content: ''; width: 14px; height: 1px; background: var(--line); flex-shrink: 0; transition: background .2s; }
+    .f-link:active { color: var(--white); }
+    @media (hover: hover) { .f-link:hover { color: var(--white); } .f-link:hover::before { background: var(--red); } }
+
+    .footer__bottom {
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      padding: 16px 0; gap: 6px;
+    }
+    @media (min-width: 680px) { .footer__bottom { flex-direction: row; justify-content: space-between; text-align: left; } }
+    .footer__copy { font-size: .8rem; color: rgba(255,255,255,.3); font-weight: 300; }
+    .footer__copy strong { color: var(--red); font-weight: 600; }
+
+    /* ─── SCROLL TOP ─────────────────────────────────────────── */
+    .scroll-top {
+      position: fixed; bottom: 20px; right: 16px;
+      width: 48px; height: 48px;
+      background: var(--red); color: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 2px; font-size: 1rem;
+      box-shadow: 0 4px 16px rgba(221,41,27,.4);
+      opacity: 0; pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity .3s, transform .3s, background .2s;
+      z-index: 800; -webkit-tap-highlight-color: transparent;
+    }
+    @media (min-width: 680px) { .scroll-top { bottom: 24px; right: 24px; } }
+    .scroll-top.show { opacity: 1; pointer-events: all; transform: translateY(0); }
+    .scroll-top:active { background: var(--red-dk); }
+    @media (hover: hover) { .scroll-top:hover { background: var(--red-dk); } }
+
+    /* ─── REVEAL ─────────────────────────────────────────────── */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+    .reveal-left { opacity: 0; transform: translateX(-28px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+    .reveal-left.in { opacity: 1; transform: translateX(0); }
+    /* em mobile desligamos o reveal-left (pode causar overflow) */
+    @media (max-width: 679px) {
+      .reveal-left { transform: translateY(28px); }
+      .reveal-left.in { transform: translateY(0); }
+    }
+    .delay-1 { transition-delay: .1s; }
+    .delay-2 { transition-delay: .2s; }
+    .delay-3 { transition-delay: .3s; }
+  </style>
+</head>
+
+<body>
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="topbar__inner">
+      <span class="topbar__item"><i class="fa-solid fa-phone"></i><a href="tel:+351918561837">+351 918 561 837</a></span>
+      <span class="topbar__item"><i class="fa-solid fa-envelope"></i><a href="mailto:motocaldasoficina@gmail.com">motocaldasoficina@gmail.com</a></span>
+      <span class="topbar__item"><i class="fa-solid fa-clock"></i>Seg–Sex 09:00–18:00 &nbsp;·&nbsp; Sáb 09:00–13:00</span>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="header" id="hdr">
+    <div class="header__inner">
+      <a href="#inicio" class="logo" aria-label="MotoCaldas — Início">
+        <img src="public/logo_white.png" alt="MotoCaldas" />
+      </a>
+      <nav class="nav">
+        <a href="#inicio">Início</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#novidades">Novidades</a>
+        <a href="#contacto">Contacto</a>
+        <a href="#contacto" class="nav-cta">Marcar Revisão</a>
+      </nav>
+      <button class="hbg" id="hbg" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MOBILE NAV -->
+  <nav class="mnav" id="mnav">
+    <a href="#inicio">Início</a>
+    <a href="#servicos">Serviços</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="hero__photo" id="heroPhoto"></div>
+    <div class="hero__line"></div>
+    <div class="wrap">
+      <div class="hero__content">
+        <div class="hero__kicker">Caldas da Rainha · Oficina Multimarca</div>
+        <h1 class="hero__h1">
+          Reparamos
+          <span class="slash">A tua Moto.</span>
+        </h1>
+        <p class="hero__sub">
+          Diagnóstico rigoroso, mão-de-obra honesta, peças de qualidade.
+          Nada de surpresas no orçamento.
+        </p>
+        <div class="hero__ctas">
+          <a href="#contacto" class="btn-red"><i class="fa-solid fa-calendar-check"></i>Marcar Revisão</a>
+          <a href="tel:+351918561837" class="btn-ghost"><i class="fa-solid fa-phone"></i>918 561 837</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero__strip">
+      <div class="hero__strip-inner">
+        <div class="hero__stat">
+          <div class="hero__stat-num">+10</div>
+          <div class="hero__stat-label">Anos de<br>Experiência</div>
+        </div>
+        <div class="hero__stat">
+          <div class="hero__stat-num">+500</div>
+          <div class="hero__stat-label">Clientes<br>Satisfeitos</div>
+        </div>
+        <div class="hero__stat">
+          <div class="hero__stat-num">100%</div>
+          <div class="hero__stat-label">Multimarca<br>Certificado</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services" id="servicos">
+    <div class="wrap">
+      <div class="services__head reveal">
+        <div>
+          <div class="s-label">O que fazemos</div>
+          <h2 class="s-title">Serviços</h2>
+        </div>
+        <p class="services__sub">Da revisão de rotina às avarias mais complexas — tratamos de tudo.</p>
+      </div>
+      <div class="svc-list">
+        <div class="svc-item reveal delay-1">
+          <div class="svc-num">01</div>
+          <div class="svc-body">
+            <div class="svc-title">Manutenção Geral</div>
+            <div class="svc-desc">Revisões periódicas, óleos, filtros, velas, correntes e pré-ITV.</div>
+          </div>
+          <i class="fa-solid fa-arrow-right svc-arrow"></i>
+        </div>
+        <div class="svc-item reveal delay-1">
+          <div class="svc-num">02</div>
+          <div class="svc-body">
+            <div class="svc-title">Reparação de Motor</div>
+            <div class="svc-desc">Diagnóstico de avarias, reconstrução de motores, revisão de cabeças e pistões.</div>
+          </div>
+          <i class="fa-solid fa-arrow-right svc-arrow"></i>
+        </div>
+        <div class="svc-item reveal delay-2">
+          <div class="svc-num">03</div>
+          <div class="svc-body">
+            <div class="svc-title">Diagnóstico Electrónico</div>
+            <div class="svc-desc">Leitura de códigos de avaria com equipamento profissional para todas as marcas.</div>
+          </div>
+          <i class="fa-solid fa-arrow-right svc-arrow"></i>
+        </div>
+        <div class="svc-item reveal delay-2">
+          <div class="svc-num">04</div>
+          <div class="svc-body">
+            <div class="svc-title">Pneus & Rodas</div>
+            <div class="svc-desc">Montagem, balanceamento, alinhamento, rolamentos e raios.</div>
+          </div>
+          <i class="fa-solid fa-arrow-right svc-arrow"></i>
+        </div>
+        <div class="svc-item reveal delay-3">
+          <div class="svc-num">05</div>
+          <div class="svc-body">
+            <div class="svc-title">Sistema de Travões</div>
+            <div class="svc-desc">Pastilhas, discos, calços, purga de líquido e revisão de pinças.</div>
+          </div>
+          <i class="fa-solid fa-arrow-right svc-arrow"></i>
+        </div>
+        <div class="svc-item reveal delay-3">
+          <div class="svc-num">06</div>
+          <div class="svc-body">
+            <div class="svc-title">Peças, Motos & Acessórios</div>
+            <div class="svc-desc">Venda de peças originais e equivalentes, equipamento de piloto, e motos em segunda mão.</div>
+          </div>
+          <i class="fa-solid fa-arrow-right svc-arrow"></i>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="sobre">
+    <div class="wrap">
+      <div class="about__inner">
+        <div class="reveal-left">
+          <div class="s-label">Sobre nós</div>
+          <div class="about__big">
+            A Oficina<br>
+            <span class="red">de Referência</span><br>
+            <span class="muted">das Caldas</span>
+          </div>
+        </div>
+        <div class="reveal">
+          <p class="about__copy">
+            A MotoCaldas nasceu da paixão por motociclos. Somos uma oficina multimarca em
+            Caldas da Rainha, com anos de experiência a servir motociclistas de toda a região
+            Oeste. Diagnóstico honesto, orçamento sem compromisso e trabalho com garantia.
+            Tratamos a tua moto como se fosse nossa.
+          </p>
+          <div class="about__facts">
+            <div class="about__fact">
+              <div class="about__fact-num">+10</div>
+              <div class="about__fact-label">Anos de Experiência</div>
+            </div>
+            <div class="about__fact">
+              <div class="about__fact-num">+500</div>
+              <div class="about__fact-label">Clientes Satisfeitos</div>
+            </div>
+            <div class="about__fact">
+              <div class="about__fact-num">All</div>
+              <div class="about__fact-label">Marcas Suportadas</div>
+            </div>
+            <div class="about__fact">
+              <div class="about__fact-num">100%</div>
+              <div class="about__fact-label">Garantia no Trabalho</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FACEBOOK FEED -->
+  <section class="fb-section" id="novidades">
+    <div class="wrap">
+      <div class="fb-head reveal">
+        <div>
+          <div class="s-label">Redes Sociais</div>
+          <h2 class="s-title">Novidades &<br><em>Últimas Publicações</em></h2>
+        </div>
+        <a href="https://www.facebook.com/Motocaldas/" target="_blank" rel="noopener" class="btn-red" style="align-self:flex-end">
+          <i class="fa-brands fa-facebook-f"></i>Seguir no Facebook
+        </a>
+      </div>
+      <div class="fb-embed-wrap reveal">
+        <div id="fb-root"></div>
+        <div class="fb-page"
+          data-href="https://www.facebook.com/Motocaldas/"
+          data-tabs="timeline"
+          data-width="500"
+          data-height="680"
+          data-small-header="true"
+          data-adapt-container-width="true"
+          data-hide-cover="false"
+          data-show-facepile="false">
+          <blockquote cite="https://www.facebook.com/Motocaldas/" class="fb-xfbml-parse-ignore">
+            <a href="https://www.facebook.com/Motocaldas/">MotoCaldas</a>
+          </blockquote>
+        </div>
+        <div class="fb-cta-overlay">
+          <i class="fa-brands fa-facebook-f"></i>
+          <span>Segue-nos no Facebook para ficares a par das novidades, promoções e trabalhos realizados.</span>
+          <a href="https://www.facebook.com/Motocaldas/" target="_blank" rel="noopener" class="btn-red">Ver Página</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contacto">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="s-label">Fala connosco</div>
+        <h2 class="s-title">Contacto &<br><em>Marcação</em></h2>
+      </div>
+      <div class="contact__grid">
+        <!-- Info -->
+        <div class="reveal-left">
+          <div class="info-block">
+            <div class="info-row">
+              <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+              <div>
+                <div class="info-key">Morada</div>
+                <div class="info-val">
+                  Rua dos Brejinhos n° 1, Pavilhão J<br>2500 — Caldas da Rainha<br>
+                  <a href="https://maps.app.goo.gl/Ps3BLaUADckfaEHt6" target="_blank" rel="noopener"
+                    style="font-size:.82rem;color:var(--red);margin-top:6px;display:inline-flex;align-items:center;gap:6px;">
+                    <i class="fa-solid fa-diamond-turn-right"></i>Como chegar
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="info-row">
+              <div class="info-icon"><i class="fa-solid fa-phone"></i></div>
+              <div>
+                <div class="info-key">Telefone</div>
+                <div class="info-val"><a href="tel:+351918561837">+351 918 561 837</a></div>
+              </div>
+            </div>
+            <div class="info-row">
+              <div class="info-icon"><i class="fa-solid fa-envelope"></i></div>
+              <div>
+                <div class="info-key">E-mail</div>
+                <div class="info-val"><a href="mailto:motocaldasoficina@gmail.com">motocaldasoficina@gmail.com</a></div>
+              </div>
+            </div>
+            <div class="info-row">
+              <div class="info-icon"><i class="fa-brands fa-facebook-f"></i></div>
+              <div>
+                <div class="info-key">Facebook</div>
+                <div class="info-val"><a href="https://www.facebook.com/Motocaldas/" target="_blank" rel="noopener">facebook.com/Motocaldas</a></div>
+              </div>
+            </div>
+          </div>
+          <div class="hours">
+            <div class="hours__head"><i class="fa-solid fa-clock"></i>Horário</div>
+            <div class="hours__row"><span>Segunda — Sexta</span><span class="hours__time">09:00 – 18:00</span></div>
+            <div class="hours__row"><span>Sábado</span><span class="hours__time">09:00 – 13:00</span></div>
+            <div class="hours__row"><span>Domingo</span><span class="hours__time closed">Encerrado</span></div>
+          </div>
+        </div>
+
+        <!-- Form -->
+        <div class="reveal">
+          <div class="form-wrap">
+            <div class="form-title">Pedido de Marcação</div>
+            <form id="cform" novalidate>
+              <div class="f-row">
+                <div class="f-group">
+                  <label class="f-label" for="fn">Nome *</label>
+                  <input class="f-input" type="text" id="fn" placeholder="O teu nome" required />
+                </div>
+                <div class="f-group">
+                  <label class="f-label" for="ft">Telefone *</label>
+                  <input class="f-input" type="tel" id="ft" placeholder="+351 9XX XXX XXX" required />
+                </div>
+              </div>
+              <div class="f-group">
+                <label class="f-label" for="fe">E-mail</label>
+                <input class="f-input" type="email" id="fe" placeholder="exemplo@email.com" />
+              </div>
+              <div class="f-row">
+                <div class="f-group">
+                  <label class="f-label" for="fm">Marca</label>
+                  <select class="f-select" id="fm">
+                    <option value="">Seleciona</option>
+                    <option>Honda</option><option>Yamaha</option><option>Kawasaki</option>
+                    <option>Suzuki</option><option>BMW</option><option>KTM</option>
+                    <option>Ducati</option><option>Aprilia</option><option>Outra</option>
+                  </select>
+                </div>
+                <div class="f-group">
+                  <label class="f-label" for="fs">Serviço</label>
+                  <select class="f-select" id="fs">
+                    <option value="">Seleciona</option>
+                    <option>Manutenção / Revisão</option>
+                    <option>Reparação de Avaria</option>
+                    <option>Diagnóstico</option>
+                    <option>Pneus e Rodas</option>
+                    <option>Travões</option>
+                    <option>Peças e Acessórios</option>
+                    <option>Outro</option>
+                  </select>
+                </div>
+              </div>
+              <div class="f-group">
+                <label class="f-label" for="fmsg">Mensagem</label>
+                <textarea class="f-textarea" id="fmsg" placeholder="Descreve o problema ou o que precisas..."></textarea>
+              </div>
+              <button type="submit" class="f-submit">Enviar Pedido</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAP -->
+  <div class="map">
+    <iframe
+      src="https://maps.google.com/maps?q=Rua+dos+Brejinhos+n%C2%BA+1+Pavilh%C3%A3o+J%2C+2500+Caldas+da+Rainha+Portugal&hl=pt&z=17&output=embed"
+      allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      title="Localização MotoCaldas — Rua dos Brejinhos n.º 1, Pavilhão J, Caldas da Rainha"
+    ></iframe>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__logo">
+            <img src="public/logo_white.png" alt="MotoCaldas" />
+          </div>
+          <p class="footer__desc">Reparação e comércio de motociclos em Caldas da Rainha. Paixão por motos, compromisso com a qualidade.</p>
+          <div class="socials">
+            <a href="https://www.facebook.com/Motocaldas/" target="_blank" rel="noopener" class="social-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://wa.me/351918561837" target="_blank" rel="noopener" class="social-btn" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+            <a href="mailto:motocaldasoficina@gmail.com" class="social-btn" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+          </div>
+        </div>
+        <div>
+          <div class="f-col-title">Navegação</div>
+          <div class="f-links">
+            <a href="#inicio" class="f-link">Início</a>
+            <a href="#servicos" class="f-link">Serviços</a>
+            <a href="#sobre" class="f-link">Sobre Nós</a>
+            <a href="#contacto" class="f-link">Contacto</a>
+            <a href="#contacto" class="f-link">Marcar Revisão</a>
+            <a href="https://maps.app.goo.gl/Ps3BLaUADckfaEHt6" target="_blank" rel="noopener" class="f-link">Como Chegar</a>
+          </div>
+        </div>
+        <div>
+          <div class="f-col-title">Serviços</div>
+          <div class="f-links">
+            <a href="#servicos" class="f-link">Manutenção Geral</a>
+            <a href="#servicos" class="f-link">Reparação de Motor</a>
+            <a href="#servicos" class="f-link">Diagnóstico Electrónico</a>
+            <a href="#servicos" class="f-link">Pneus e Rodas</a>
+            <a href="#servicos" class="f-link">Sistema de Travões</a>
+            <a href="#servicos" class="f-link">Peças e Acessórios</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p class="footer__copy">© 2024 <strong>MotoCaldas</strong> — Todos os direitos reservados.</p>
+        <p class="footer__copy">Caldas da Rainha, Portugal</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="scroll-top" id="st" aria-label="Topo"><i class="fa-solid fa-chevron-up"></i></button>
+
+  <!-- Facebook SDK -->
+  <script async defer crossorigin="anonymous"
+    src="https://connect.facebook.net/pt_PT/sdk.js#xfbml=1&version=v19.0">
+  </script>
+
+  <script>
+    /* header + topbar */
+    const hdr = document.getElementById('hdr');
+    const topbar = document.querySelector('.topbar');
+    const heroPhoto = document.getElementById('heroPhoto');
+    addEventListener('scroll', () => {
+      const past = scrollY > 60;
+      hdr.classList.toggle('scrolled', past);
+      topbar.classList.toggle('hidden', past);
+      if (heroPhoto && scrollY < window.innerHeight) {
+        heroPhoto.style.transform = `translateY(${scrollY * 0.3}px) scale(1.05)`;
+      }
+    });
+
+    /* hamburger */
+    const hbg = document.getElementById('hbg');
+    const mnav = document.getElementById('mnav');
+    hbg.addEventListener('click', () => {
+      const o = hbg.classList.toggle('open');
+      mnav.classList.toggle('open', o);
+      hbg.setAttribute('aria-expanded', o);
+      document.body.style.overflow = o ? 'hidden' : '';
+    });
+    mnav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      hbg.classList.remove('open');
+      mnav.classList.remove('open');
+      document.body.style.overflow = '';
+    }));
+
+    /* scroll top */
+    const st = document.getElementById('st');
+    addEventListener('scroll', () => st.classList.toggle('show', scrollY > 500));
+    st.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
+
+    /* reveal */
+    const obs = new IntersectionObserver(es => {
+      es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal, .reveal-left').forEach(el => obs.observe(el));
+
+    /* smooth scroll */
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const t = document.querySelector(a.getAttribute('href'));
+        if (t) { e.preventDefault(); scrollTo({ top: t.offsetTop - 72, behavior: 'smooth' }); }
+      });
+    });
+
+    /* form */
+    document.getElementById('cform').addEventListener('submit', e => {
+      e.preventDefault();
+      const btn = e.target.querySelector('.f-submit');
+      btn.textContent = 'Pedido Enviado ✓';
+      btn.style.background = '#16a34a';
+      btn.disabled = true;
+      setTimeout(() => {
+        btn.textContent = 'Enviar Pedido';
+        btn.style.background = '';
+        btn.disabled = false;
+        e.target.reset();
+      }, 4000);
+    });
+  </script>
+</body>
+</html>
